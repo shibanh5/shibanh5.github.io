@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff3dc">
-<link rel="preload" href="fonts/b.woff2?v=558f7ce7" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/u.woff2?v=1b8845fa" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="game.dat?v=a22aaa90" as="fetch" crossorigin>
+<link rel="preload" href="fonts/b.woff2?v=ddb6fcb2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/u.woff2?v=6ce812f7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="game.dat?v=d2ce9864" as="fetch" crossorigin>
 <style>
 :root{--u:1px;--paper:#fff6e4;--paper2:#ffe9c6;--ink:#4b1711;--soft:#8a4a34;--red:#d42c1c;--red2:#9c1a10;--gold:#ffc53a;--teal:#0b8874;--line:#e9c48c;--veil:rgba(90,28,16,.42);color-scheme:light}
 :root.night{--paper:#1c2350;--paper2:#2b3470;--ink:#fff1d6;--soft:#d2bfd0;--red:#e2402c;--red2:#8c1a14;--gold:#ffc53a;--teal:#17a88f;--line:#4b559c;--veil:rgba(6,8,30,.58);color-scheme:dark}
@@ -30,12 +30,12 @@ button:focus-visible{outline:calc(6*var(--u)) solid var(--gold);outline-offset:c
 .ico{width:calc(104*var(--u));height:calc(104*var(--u));border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);box-shadow:0 calc(7*var(--u)) 0 var(--line);pointer-events:auto}
 .ico svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .star{width:1em;height:1em;fill:var(--line);vertical-align:-.12em}.star.on{fill:var(--gold);stroke:#c47a12;stroke-width:1}
-.corner{position:fixed;top:max(calc(34*var(--u)),env(safe-area-inset-top));right:max(calc(44*var(--u)),env(safe-area-inset-right));display:flex;gap:calc(24*var(--u));z-index:3}
+.corner{position:fixed;top:max(calc(34*var(--u)),env(safe-area-inset-top));right:max(calc(44*var(--u) + var(--x,0px)),env(safe-area-inset-right));display:flex;gap:calc(24*var(--u));z-index:3}
 /* 首页 */
-#menu{position:fixed;top:0;right:0;bottom:0;left:0;display:none;pointer-events:none}
+#menu .corner{right:max(calc(44*var(--u) + var(--hx,0px)),env(safe-area-inset-right))}#menu{position:fixed;top:0;right:0;bottom:0;left:0;display:none;pointer-events:none}
 #menu.on{display:block}
 #menu .corner{pointer-events:auto}
-.left{position:absolute;left:max(calc(90*var(--u)),env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:calc(720*var(--u));pointer-events:none}
+.left{position:absolute;left:max(calc(90*var(--u) + var(--hx,0px)),env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:calc(720*var(--u));pointer-events:none}
 .left>*{pointer-events:auto}
 h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-stroke:calc(26*var(--u)) #b3200f;paint-order:stroke fill;letter-spacing:calc(4*var(--u));pointer-events:none;margin-left:calc(-8*var(--u));filter:drop-shadow(0 calc(10*var(--u)) 0 rgba(80,10,6,.35))}
 .park{align-self:center;display:flex;align-items:center;gap:calc(16*var(--u));height:calc(80*var(--u));padding:0 calc(30*var(--u)) 0 calc(12*var(--u));border-radius:calc(38*var(--u));background:#12305c;color:#fff;font-weight:900;font-size:calc(36*var(--u));white-space:nowrap}.park b{display:grid;place-items:center;width:calc(54*var(--u));height:calc(54*var(--u));border-radius:calc(14*var(--u));background:#fff;color:#12305c;font-weight:900;font-size:calc(42*var(--u));line-height:1}
@@ -46,7 +46,7 @@ h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-
 .mode small{font-weight:500;font-size:calc(31*var(--u));color:var(--soft)}
 .mode:active{transform:translateY(calc(7*var(--u)));box-shadow:0 calc(2*var(--u)) 0 var(--line)}
 .mode.main{background:var(--red);color:#fff6e2;box-shadow:0 calc(9*var(--u)) 0 var(--red2)}.mode.main small{color:#ffe0b4}
-.dress{position:absolute;right:max(calc(44*var(--u)),env(safe-area-inset-right));bottom:max(calc(30*var(--u)),env(safe-area-inset-bottom));display:flex;align-items:center;gap:calc(20*var(--u));padding:calc(16*var(--u)) calc(30*var(--u));border-radius:calc(34*var(--u));background:var(--paper);box-shadow:0 calc(8*var(--u)) 0 var(--line);pointer-events:auto}
+.dress{position:absolute;right:max(calc(44*var(--u) + var(--hx,0px)),env(safe-area-inset-right));bottom:max(calc(30*var(--u)),env(safe-area-inset-bottom));display:flex;align-items:center;gap:calc(20*var(--u));padding:calc(16*var(--u)) calc(30*var(--u));border-radius:calc(34*var(--u));background:var(--paper);box-shadow:0 calc(8*var(--u)) 0 var(--line);pointer-events:auto}
 #stars{font-size:calc(40*var(--u));white-space:nowrap;padding-right:calc(10*var(--u))}#stars b{font-weight:900;margin-left:.2em}#stars i{font-style:normal;color:var(--soft);font-size:.78em}
 #coats{display:flex;gap:calc(14*var(--u))}
 .coat{display:grid;justify-items:center;gap:calc(4*var(--u));width:calc(108*var(--u))}.coat em{font-style:normal;font-size:calc(27*var(--u));font-weight:700}
@@ -82,10 +82,10 @@ h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-
 .row{display:flex;align-items:center;justify-content:space-between;gap:calc(20*var(--u));background:var(--paper2);border-radius:calc(24*var(--u));padding:calc(14*var(--u)) calc(16*var(--u)) calc(14*var(--u)) calc(28*var(--u));min-height:calc(112*var(--u))}.row.w{grid-column:1/-1}.row>span{font-weight:700;white-space:nowrap}.row p{font-size:calc(32*var(--u));color:var(--soft);text-align:right;padding-right:calc(12*var(--u))}
 .row .seg{flex:none}.tog{min-height:calc(82*var(--u));min-width:calc(150*var(--u));padding:0 calc(28*var(--u));border-radius:calc(20*var(--u));background:var(--paper);font-weight:900;font-size:calc(36*var(--u));white-space:nowrap}.tog.sel{background:var(--teal);color:#fff}
 .maker{background:var(--red);color:#fff6e2}.maker b{font-weight:900;font-size:calc(50*var(--u));padding-right:calc(14*var(--u))}
-.how{margin-top:calc(24*var(--u));font-size:calc(33*var(--u));color:var(--ink);line-height:1.6}.how b{font-weight:900}.how p+p{margin-top:calc(8*var(--u))}.fine{color:var(--soft);font-size:calc(29*var(--u));margin-top:calc(16*var(--u))}
+.how{margin-top:calc(24*var(--u));font-size:calc(33*var(--u));color:var(--ink);line-height:1.6}.how b{font-weight:900}.how p+p{margin-top:calc(8*var(--u))}#pLic .card{width:calc(1360*var(--u))}#pLic pre{margin:calc(16*var(--u)) 0 0;white-space:pre-wrap;font:inherit;font-weight:500;font-size:calc(26*var(--u));line-height:1.5;color:var(--soft)}.fine{color:var(--soft);font-size:calc(29*var(--u));margin-top:calc(16*var(--u))}
 /* 局内 */
 #hud{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;display:none;z-index:2}.playing #hud{display:block}
-.info{position:absolute;left:max(calc(44*var(--u)),env(safe-area-inset-left));top:max(calc(34*var(--u)),env(safe-area-inset-top));background:var(--paper);border-radius:calc(30*var(--u));padding:calc(14*var(--u)) calc(32*var(--u)) calc(18*var(--u));box-shadow:0 calc(7*var(--u)) 0 var(--line);min-width:calc(470*var(--u))}
+body.pre .info{visibility:hidden}.info{position:absolute;left:max(calc(44*var(--u) + var(--x,0px)),env(safe-area-inset-left));top:max(calc(34*var(--u)),env(safe-area-inset-top));background:var(--paper);border-radius:calc(30*var(--u));padding:calc(14*var(--u)) calc(32*var(--u)) calc(18*var(--u));box-shadow:0 calc(7*var(--u)) 0 var(--line);min-width:calc(470*var(--u))}
 .info div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:calc(26*var(--u));white-space:nowrap}#hTag{display:none}#hName{font-weight:900;font-size:calc(40*var(--u))}#hNum{font-weight:700;font-size:calc(34*var(--u));color:var(--soft);font-variant-numeric:tabular-nums}
 #hBar{height:calc(16*var(--u));border-radius:99px;background:var(--paper2);margin-top:calc(8*var(--u));overflow:hidden}#hBar::before{content:"";display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));width:calc(var(--p,0)*100%);transition:width .3s}
 #hint{position:fixed;left:50%;bottom:max(calc(44*var(--u)),env(safe-area-inset-bottom));transform:translate(-50%,40%);opacity:0;transition:.25s;background:#7d150c;color:#fff1cf;border:calc(4*var(--u)) solid var(--gold);border-radius:calc(28*var(--u));padding:calc(18*var(--u)) calc(38*var(--u));font-weight:700;font-size:calc(41*var(--u));pointer-events:none;z-index:2;max-width:calc(100vw - 520*var(--u));text-align:center;text-wrap:balance}#hint.on{opacity:1;transform:translate(-50%,0)}
@@ -175,6 +175,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
     <div class="row w"><span>手柄</span><p id="padInfo"></p></div>
     <div class="row"><span>全屏</span><button class="tog fs"><span class="t">全屏</span></button></div>
     <div class="row"><span>游戏进度</span><button class="tog" id="s_clear">清空</button></div>
+    <div class="row w"><span>字体许可</span><button class="tog" id="s_lic">查看</button></div>
   </div>
   <div class="how">
     <p><b>怎么操作：</b>左半屏归左边的人，右半屏归右边的人，请在 P 档驻车时玩，行车时不要打开。每人只管自己那半边，点一下或者按住。用电脑可以按键盘，左边 A，右边 L。接上手柄，左侧的键管左边，右侧的键管右边；接两只手柄，一人一只。</p>
@@ -184,14 +185,105 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
     <p class="fine">请停稳车再玩。画面、配乐均为本作品原创，字体使用开源的马善政毛笔楷书与思源黑体。进度只存在本机，不联网，不收集任何信息。</p>
   </div>
 </div></div>
+<div class="panel" id="pLic"><div class="card">
+  <div class="head"><h2>字体许可</h2><button class="x" data-close="pLic" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="how"><p>本作品使用两款开源字体，均按 SIL Open Font License 1.1 授权，并按需要裁剪了字数。</p>
+  <p><b>马善政毛笔楷书 Ma Shan Zheng</b><br>Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)</p>
+  <p><b>思源黑体 Noto Sans SC</b><br>Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name &#x27;Source&#x27;</p>
+  <p>两款字体适用同一份许可证，全文如下：</p><pre>SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+</div></div>
 <div id="toast" role="status"></div>
 <div id="rot">横过来玩更过瘾</div>
 <style>
-@font-face{font-family:Brush;src:url(fonts/b.woff2?v=558f7ce7) format('woff2');font-display:swap}
-@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=1b8845fa) format('woff2');font-display:swap}
+@font-face{font-family:Brush;src:url(fonts/b.woff2?v=ddb6fcb2) format('woff2');font-display:swap}
+@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=6ce812f7) format('woff2');font-display:swap}
 </style>
 <script>
-(function(){var v='a22aaa90';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
+(function(){var v='d2ce9864';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
 if(!window.DecompressionStream||!window.fetch||location.protocol=='file:')return plain();
 fetch('game.dat?v='+v).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){var u=new Uint8Array(b);if(u[0]!=31||u[1]!=139)return new TextDecoder().decode(u);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(t){if(t.length<9e4)throw 0;var s=document.createElement('script');s.textContent=t;add(s)}).catch(plain)})()
 </script>
