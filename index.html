@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>狮伴</title>
+<meta name="claude:search" content="双人合作的醒狮跳桩小游戏：左边的人舞狮尾，右边的人舞狮头，配合跳过梅花桩，一路点亮灯笼回家。六站六种玩法：跳桩、快跑、爬梯、滑冰、敲鼓、大战年兽，另有双狮争青对战和走马灯连环挑战，为车机横屏大屏设计，剪纸灯箱画风，昼夜两套景色。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff3dc">
+<link rel="preload" href="fonts/b.woff2?v=558f7ce7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/u.woff2?v=758b4ce3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="game.dat?v=a22aaa90" as="fetch" crossorigin>
+<style>
+:root{--u:1px;--paper:#fff6e4;--paper2:#ffe9c6;--ink:#4b1711;--soft:#8a4a34;--red:#d42c1c;--red2:#9c1a10;--gold:#ffc53a;--teal:#0b8874;--line:#e9c48c;--veil:rgba(90,28,16,.42);color-scheme:light}
+:root.night{--paper:#1c2350;--paper2:#2b3470;--ink:#fff1d6;--soft:#d2bfd0;--red:#e2402c;--red2:#8c1a14;--gold:#ffc53a;--teal:#17a88f;--line:#4b559c;--veil:rgba(6,8,30,.58);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#fff3dc;overscroll-behavior:none}
+html.night,html.night body{background:#0c1430}
+body{font:500 calc(34*var(--u))/1.45 UI,"Noto Sans SC","PingFang SC",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:none;overscroll-behavior:none}.card{touch-action:pan-y}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:pan-y}
+[hidden]{display:none!important}
+#bg{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;pointer-events:none}
+#cv{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
+.pad button:focus{outline:calc(7*var(--u)) solid var(--gold);outline-offset:calc(6*var(--u))}
+button:focus-visible{outline:calc(6*var(--u)) solid var(--gold);outline-offset:calc(5*var(--u))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(16*var(--u));min-height:calc(112*var(--u));padding:0 calc(54*var(--u));border-radius:calc(30*var(--u));font-weight:900;font-size:calc(46*var(--u));background:var(--red);color:#fff6e2;box-shadow:0 calc(9*var(--u)) 0 var(--red2);white-space:nowrap}
+.btn:active{transform:translateY(calc(7*var(--u)));box-shadow:0 calc(2*var(--u)) 0 var(--red2)}
+.btn.alt{background:var(--paper2);color:var(--ink);box-shadow:0 calc(9*var(--u)) 0 var(--line)}
+.ico{width:calc(104*var(--u));height:calc(104*var(--u));border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);box-shadow:0 calc(7*var(--u)) 0 var(--line);pointer-events:auto}
+.ico svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.star{width:1em;height:1em;fill:var(--line);vertical-align:-.12em}.star.on{fill:var(--gold);stroke:#c47a12;stroke-width:1}
+.corner{position:fixed;top:max(calc(34*var(--u)),env(safe-area-inset-top));right:max(calc(44*var(--u)),env(safe-area-inset-right));display:flex;gap:calc(24*var(--u));z-index:3}
+/* 首页 */
+#menu{position:fixed;top:0;right:0;bottom:0;left:0;display:none;pointer-events:none}
+#menu.on{display:block}
+#menu .corner{pointer-events:auto}
+.left{position:absolute;left:max(calc(90*var(--u)),env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:calc(720*var(--u));pointer-events:none}
+.left>*{pointer-events:auto}
+h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-stroke:calc(26*var(--u)) #b3200f;paint-order:stroke fill;letter-spacing:calc(4*var(--u));pointer-events:none;margin-left:calc(-8*var(--u));filter:drop-shadow(0 calc(10*var(--u)) 0 rgba(80,10,6,.35))}
+.slog{display:inline-block;margin:calc(16*var(--u)) 0 calc(32*var(--u));padding:calc(8*var(--u)) calc(26*var(--u));border-radius:calc(16*var(--u));background:#8f170c;color:#ffe6ae;font-weight:700;font-size:calc(37*var(--u))}
+.modes{display:grid;gap:calc(20*var(--u));width:calc(640*var(--u))}
+.mode{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:calc(112*var(--u));padding:0 calc(38*var(--u));border-radius:calc(28*var(--u));background:var(--paper);box-shadow:0 calc(9*var(--u)) 0 var(--line);font-weight:900;font-size:calc(46*var(--u));white-space:nowrap}
+.mode small{font-weight:500;font-size:calc(31*var(--u));color:var(--soft)}
+.mode:active{transform:translateY(calc(7*var(--u)));box-shadow:0 calc(2*var(--u)) 0 var(--line)}
+.mode.main{background:var(--red);color:#fff6e2;box-shadow:0 calc(9*var(--u)) 0 var(--red2)}.mode.main small{color:#ffe0b4}
+.dress{position:absolute;right:max(calc(44*var(--u)),env(safe-area-inset-right));bottom:max(calc(30*var(--u)),env(safe-area-inset-bottom));display:flex;align-items:center;gap:calc(20*var(--u));padding:calc(16*var(--u)) calc(30*var(--u));border-radius:calc(34*var(--u));background:var(--paper);box-shadow:0 calc(8*var(--u)) 0 var(--line);pointer-events:auto}
+#stars{font-size:calc(40*var(--u));white-space:nowrap;padding-right:calc(10*var(--u))}#stars b{font-weight:900;margin-left:.2em}#stars i{font-style:normal;color:var(--soft);font-size:.78em}
+#coats{display:flex;gap:calc(14*var(--u))}
+.coat{display:grid;justify-items:center;gap:calc(4*var(--u));width:calc(108*var(--u))}.coat em{font-style:normal;font-size:calc(27*var(--u));font-weight:700}
+.dt{display:grid;gap:calc(6*var(--u))}.dt>b{font-weight:900;font-size:calc(36*var(--u));white-space:nowrap}.coat canvas{width:calc(100*var(--u));height:calc(100*var(--u));border-radius:calc(24*var(--u));background:#fbe6c6;border:calc(5*var(--u)) solid transparent}
+.coat.sel canvas{border-color:var(--red)}.coat.sel em{background:var(--red);color:#fff;border-radius:calc(14*var(--u));padding:0 calc(14*var(--u))}.coat.lock canvas{filter:grayscale(.25);opacity:.5}.coat em{white-space:nowrap}.coat.lock em{color:var(--soft)}
+/* 面板 */
+.panel{position:fixed;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;background:var(--veil);z-index:5;padding:max(calc(24*var(--u)),env(safe-area-inset-top)) max(calc(40*var(--u)),env(safe-area-inset-right)) max(calc(24*var(--u)),env(safe-area-inset-bottom)) max(calc(40*var(--u)),env(safe-area-inset-left))}
+.panel.on{display:flex}
+.card{position:relative;background:var(--paper);border-radius:calc(48*var(--u));padding:calc(44*var(--u)) calc(56*var(--u));max-height:100%;max-width:100%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 calc(14*var(--u)) 0 var(--line),inset 0 0 0 calc(5*var(--u)) var(--gold),inset 0 0 0 calc(11*var(--u)) var(--paper),inset 0 0 0 calc(13*var(--u)) var(--line)}
+.card h2{font:400 calc(84*var(--u))/1.1 Brush,KaiTi,serif;color:var(--ink)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:calc(40*var(--u));margin-bottom:calc(24*var(--u))}
+.x{width:calc(92*var(--u));height:calc(92*var(--u));border-radius:50%;background:var(--paper2);display:grid;place-items:center;flex:none}.x svg{width:44%;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+#stations{display:grid;grid-template-columns:repeat(6,minmax(0,calc(222*var(--u))));gap:calc(16*var(--u))}
+.stn{border-radius:calc(26*var(--u));padding:calc(10*var(--u));background:var(--paper2);display:grid;justify-items:center;gap:calc(4*var(--u))}
+.stn canvas{width:100%;height:auto;border-radius:calc(18*var(--u));display:block}.stn b{font-weight:900;font-size:calc(35*var(--u))}.stn{position:relative}.stn u{position:absolute;right:calc(16*var(--u));top:calc(16*var(--u));background:#ffc53a;color:#5a1a10;text-decoration:none;font-weight:900;font-size:calc(26*var(--u));border-radius:calc(10*var(--u));padding:0 calc(10*var(--u))}.foot p{flex:1}.foot #dif{background:var(--paper2)}.stn span{font-size:calc(31*var(--u));color:var(--soft);min-height:1.45em}
+.stn.sel{background:var(--red);color:#fff6e2}.stn.sel .star:not(.on){fill:#f2907c}.stn.sel span{color:#ffe0b4}.stn.lock canvas{filter:grayscale(.8) opacity(.45)}.stn.lock b{color:var(--soft)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:calc(28*var(--u));margin:calc(26*var(--u)) 0}
+.seat{border-radius:calc(28*var(--u));background:var(--paper2);padding:calc(18*var(--u)) calc(22*var(--u))}
+.seat h3{font-weight:900;font-size:calc(42*var(--u));margin-bottom:calc(10*var(--u))}.seat h3 small{font-weight:500;font-size:calc(32*var(--u));color:var(--soft);margin-right:.5em}
+.seat:only-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:calc(40*var(--u))}.seat:only-child h3{margin:0}.seat:only-child .seg{flex:0 1 calc(620*var(--u))}
+#who{background:var(--paper2);margin-right:auto;margin-left:calc(20*var(--u))}
+.seg{display:flex;gap:calc(10*var(--u));background:var(--paper);border-radius:calc(22*var(--u));padding:calc(8*var(--u))}
+.seg button{flex:1;min-height:calc(82*var(--u));border-radius:calc(17*var(--u));font-weight:700;font-size:calc(36*var(--u));white-space:nowrap;padding:0 calc(20*var(--u))}.seg button.sel{background:var(--teal);color:#fff}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(40*var(--u))}.foot p{font-size:calc(34*var(--u));color:var(--soft)}
+.col{display:grid;gap:calc(24*var(--u));min-width:calc(560*var(--u));text-align:center}
+#pRes .card{min-width:calc(900*var(--u));text-align:center}
+#rTop{color:var(--soft);font-weight:700}#rBig{font-weight:900;font-size:calc(120*var(--u));line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}.night #rBig{color:var(--gold)}
+#rSub{font-size:calc(38*var(--u))}#rGoals{list-style:none;padding:0;display:flex;justify-content:center;gap:calc(20*var(--u));margin:calc(26*var(--u)) 0 0}#rGoals li{background:var(--paper2);border-radius:calc(24*var(--u));padding:calc(16*var(--u)) calc(26*var(--u));font-size:calc(32*var(--u));display:grid;justify-items:center;gap:calc(4*var(--u))}#rGoals .star{font-size:calc(66*var(--u))}
+#rNote{display:inline-block;margin-top:calc(22*var(--u));background:var(--gold);color:#4b1711;border-radius:calc(18*var(--u));padding:calc(8*var(--u)) calc(26*var(--u));font-weight:700}
+#rBtn{display:flex;justify-content:center;gap:calc(24*var(--u));margin:calc(36*var(--u)) 0 calc(8*var(--u))}
+#pSet .card{width:calc(1360*var(--u))}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--u)) calc(30*var(--u))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:calc(20*var(--u));background:var(--paper2);border-radius:calc(24*var(--u));padding:calc(14*var(--u)) calc(16*var(--u)) calc(14*var(--u)) calc(28*var(--u));min-height:calc(112*var(--u))}.row.w{grid-column:1/-1}.row>span{font-weight:700;white-space:nowrap}.row p{font-size:calc(32*var(--u));color:var(--soft);text-align:right;padding-right:calc(12*var(--u))}
+.row .seg{flex:none}.tog{min-height:calc(82*var(--u));min-width:calc(150*var(--u));padding:0 calc(28*var(--u));border-radius:calc(20*var(--u));background:var(--paper);font-weight:900;font-size:calc(36*var(--u));white-space:nowrap}.tog.sel{background:var(--teal);color:#fff}
+.maker{background:var(--red);color:#fff6e2}.maker b{font-weight:900;font-size:calc(50*var(--u));padding-right:calc(14*var(--u))}
+.how{margin-top:calc(24*var(--u));font-size:calc(33*var(--u));color:var(--ink);line-height:1.6}.how b{font-weight:900}.how p+p{margin-top:calc(8*var(--u))}.fine{color:var(--soft);font-size:calc(29*var(--u));margin-top:calc(16*var(--u))}
+/* 局内 */
+#hud{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;display:none;z-index:2}.playing #hud{display:block}
+.info{position:absolute;left:max(calc(44*var(--u)),env(safe-area-inset-left));top:max(calc(34*var(--u)),env(safe-area-inset-top));background:var(--paper);border-radius:calc(30*var(--u));padding:calc(14*var(--u)) calc(32*var(--u)) calc(18*var(--u));box-shadow:0 calc(7*var(--u)) 0 var(--line);min-width:calc(470*var(--u))}
+.info div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:calc(26*var(--u));white-space:nowrap}#hTag{display:none}#hName{font-weight:900;font-size:calc(40*var(--u))}#hNum{font-weight:700;font-size:calc(34*var(--u));color:var(--soft);font-variant-numeric:tabular-nums}
+#hBar{height:calc(16*var(--u));border-radius:99px;background:var(--paper2);margin-top:calc(8*var(--u));overflow:hidden}#hBar::before{content:"";display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));width:calc(var(--p,0)*100%);transition:width .3s}
+#hint{position:fixed;left:50%;bottom:max(calc(44*var(--u)),env(safe-area-inset-bottom));transform:translate(-50%,40%);opacity:0;transition:.25s;background:#7d150c;color:#fff1cf;border:calc(4*var(--u)) solid var(--gold);border-radius:calc(28*var(--u));padding:calc(18*var(--u)) calc(38*var(--u));font-weight:700;font-size:calc(41*var(--u));pointer-events:none;z-index:2;max-width:calc(100vw - 520*var(--u));text-align:center;text-wrap:balance}#hint.on{opacity:1;transform:translate(-50%,0)}
+#soloBar{position:fixed;left:50%;bottom:max(calc(52*var(--u)),env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:calc(26*var(--u))}
+.lay button{display:flex;align-items:center;justify-content:center;gap:calc(12*var(--u));white-space:nowrap}.seat:only-child h3{white-space:nowrap}body.playing #rot{top:calc(200*var(--u))}.lay svg{width:calc(62*var(--u));height:calc(38*var(--u));flex:none}.lay rect{fill:none;stroke:currentColor;stroke-width:2.6}.lay circle{fill:currentColor}
+#layI{background:var(--paper);border-radius:calc(52*var(--u));padding:calc(10*var(--u));box-shadow:0 calc(8*var(--u)) 0 var(--line)}#layI button{border-radius:calc(42*var(--u));min-height:max(calc(84*var(--u)),38px);padding:0 calc(26*var(--u))}
+body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 330*var(--u))}body.layl:not(.laytall) #hint,body.layr:not(.laytall) #hint{max-width:calc(100vw - 800*var(--u))}body.laytall #hint{left:50%;bottom:calc(240*var(--u));max-width:92vw}
+#soloBar>span{color:#fff3d0;font-weight:700;font-size:calc(36*var(--u));white-space:nowrap;text-shadow:0 0 calc(10*var(--u)) #2a0808}#whoI{position:fixed;left:50%;top:calc(var(--t,0px) + var(--wy,258)*var(--u));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:calc(8*var(--u));padding:calc(8*var(--u));border-radius:calc(56*var(--u));background:rgba(42,8,8,.72)}#whoI[hidden],#soloBar[hidden]{display:none}#whoI button{display:flex;align-items:center;gap:calc(16*var(--u));min-height:calc(92*var(--u));padding:0 calc(44*var(--u));border-radius:calc(46*var(--u));color:#f3d9b8;font-weight:700;font-size:calc(42*var(--u));white-space:nowrap}#whoI button.sel{background:var(--gold);color:#4a0f0c;font-weight:900}#whoI svg{height:calc(46*var(--u));width:auto;fill:currentColor}#whoI kbd{font:700 calc(28*var(--u)) UI,sans-serif;border:calc(3*var(--u)) solid currentColor;border-radius:calc(10*var(--u));padding:0 calc(11*var(--u));opacity:.8}
+#count{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;font:400 calc(360*var(--u))/1 Brush,serif;color:#ffd45c;-webkit-text-stroke:calc(24*var(--u)) #4a0f0c;paint-order:stroke fill;pointer-events:none;z-index:4}#count.on{display:grid}
+#toast{position:fixed;left:50%;top:calc(170*var(--u));transform:translate(-50%,-30%);opacity:0;pointer-events:none;transition:.2s;background:var(--ink);color:var(--paper);border-radius:calc(24*var(--u));padding:calc(18*var(--u)) calc(36*var(--u));font-weight:700;font-size:calc(35*var(--u));z-index:9;max-width:80vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+#finale{display:none;position:fixed;left:50%;bottom:max(calc(60*var(--u)),env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;gap:calc(36*var(--u));white-space:nowrap;z-index:4;pointer-events:none}.finale #finale{display:flex}#finale p{font:400 calc(74*var(--u))/1 Brush,serif;color:#fff3d2;-webkit-text-stroke:calc(12*var(--u)) #7a160c;paint-order:stroke fill}#finale button{pointer-events:auto}
+#plaque{display:none;text-align:center;background:#c4241b;color:#ffe6ae;border-radius:calc(20*var(--u));padding:calc(16*var(--u)) calc(56*var(--u)) calc(20*var(--u));box-shadow:inset 0 0 0 calc(7*var(--u)) #c4241b,inset 0 0 0 calc(11*var(--u)) #ffc53a,0 calc(10*var(--u)) 0 #7a160c}#phA{display:block;font:400 calc(104*var(--u))/1.15 Brush,KaiTi,serif}#phB{font-weight:700;font-size:calc(35*var(--u))}
+.photo #plaque{display:block}.photo #finale p{display:none}.photo #finale{bottom:max(calc(38*var(--u)),env(safe-area-inset-bottom))}.photo #bFin{position:fixed;right:calc(-1*(50vw - 50%) + 44*var(--u));bottom:0}
+#rot{display:none;position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:#7d150c;color:#fff1cf;border-radius:14px;padding:8px 18px;font-size:16px;font-weight:700;z-index:8;pointer-events:none;white-space:nowrap}#rot.on{display:block}
+#load{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#b3200f;color:#ffe6ae;display:grid;place-content:center;justify-items:center;gap:34px;font-weight:700;font-size:22px;transition:opacity .4s}.ready #load{opacity:0;pointer-events:none}#load i{width:96px;height:76px;border-radius:50%;background:radial-gradient(#fff3c4,#ffc53a 62%,#f0912a);box-shadow:0 0 70px 18px #ffb52e99;position:relative;transform-origin:50% -60px;animation:sw 1.6s ease-in-out infinite alternate}#load i::before,#load i::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:#7a160c}#load i::before{top:-60px;width:3px;height:56px;box-shadow:0 0 0 0}#load i::after{bottom:-28px;width:3px;height:24px}@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><i></i><p>灯笼正在路上</p></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="cv" aria-label="狮伴 游戏画面"></canvas>
+
+<section id="menu">
+  <div class="corner">
+    <button class="ico fs" aria-label="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ico openset" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </div>
+  <div class="left">
+    <h1>狮伴</h1>
+    <p class="slog">两个人，一头狮，一路点灯回家</p>
+    <div class="modes">
+      <button class="mode main" id="bCont" hidden>接着走<small id="bContT"></small></button>
+      <button class="mode main" id="bStory">同心闯关<small>一个人、两个人都能玩</small></button>
+      <button class="mode" id="bVs">双狮争青<small>两头狮子抢着采</small></button>
+      <button class="mode" id="bEnd">走马灯<small id="best">玩法轮着换</small></button>
+    </div>
+  </div>
+  <div class="dress"><div class="dt"><b>狮子换皮肤</b><div id="stars"></div></div><div id="coats"></div></div>
+</section>
+
+<div id="hud">
+  <div class="info"><div><span id="hTag"></span><span id="hName"></span><span id="hNum"></span></div><div id="hBar"></div></div>
+  <div class="corner">
+    <button class="ico fs" aria-label="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ico" id="bPause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="3.6"/></svg></button>
+  </div>
+</div>
+<div id="hint" role="status"></div>
+<div id="count"></div>
+<div id="whoI" hidden role="group" aria-label="几个人玩"><button id="who1" data-n="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.6"/><path d="M3 22c0-5.6 3.6-8.6 9-8.6s9 3 9 8.6z"/></svg>一个人玩<kbd>1</kbd></button><button id="who2" data-n="0"><svg viewBox="0 0 44 24"><circle cx="12" cy="7" r="4.6"/><path d="M3 22c0-5.6 3.6-8.6 9-8.6s9 3 9 8.6z"/><circle cx="32" cy="7" r="4.6"/><path d="M23 22c0-5.6 3.6-8.6 9-8.6s9 3 9 8.6z"/></svg>两个人玩<kbd>2</kbd></button></div>
+<div id="soloBar" hidden><span>按键位置</span><div class="seg lay" id="layI" role="group" aria-label="按键位置"></div></div>
+<div id="finale"><div id="plaque"><b id="phA"></b><span id="phB"></span></div><p>到家啦！点一点，放烟花</p><button class="btn" id="bFin">看成绩</button></div>
+
+<div class="panel" id="pStory"><div class="card">
+  <div class="head"><h2>同心闯关</h2><div class="seg" id="who"><button data-v="0">两个人玩</button><button data-v="1">一个人玩</button></div><button class="x" data-close="pStory" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="stations"></div>
+  <div class="roles" id="rolesS"></div>
+  <div class="foot"><p id="stLine"></p><div class="seg" id="dif"><button data-v="0">普通</button><button data-v="1">高手</button></div><button class="btn" id="bGo">出发</button></div>
+</div></div>
+
+<div class="panel" id="pVs"><div class="card">
+  <div class="head"><h2>双狮争青</h2><button class="x" data-close="pVs" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p>每局换一种比法：跳桩抢青、绣球拔河、眼疾手快。先赢三局的获胜。</p>
+  <div class="roles" id="rolesV"></div>
+  <div class="foot"><p>选小朋友会有优势，大人别放水</p><button class="btn" id="bGoV">开始</button></div>
+</div></div>
+
+<div class="panel" id="pPause"><div class="card col">
+  <h2>歇一会儿</h2>
+  <button class="btn" id="bRes">继续</button><button class="btn alt" id="bAgain">重新开始</button><button class="btn alt openset">设置</button><button class="btn alt" id="bHome">回首页</button>
+</div></div>
+
+<div class="panel" id="pRes"><div class="card"><p id="rTop"></p><h2 id="rH"></h2><p id="rBig"></p><p id="rSub"></p><ul id="rGoals"></ul><p id="rNote" hidden></p><div id="rBtn"></div></div></div>
+
+<div class="panel" id="pSet"><div class="card">
+  <div class="head"><h2>设置</h2><button class="x" data-close="pSet" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="rows">
+    <div class="row w maker"><span>作品创作者</span><b>SCZhong</b></div>
+    <div class="row"><span>音乐</span><button class="tog" id="s_mus"></button></div>
+    <div class="row"><span>音效</span><button class="tog" id="s_sfx"></button></div>
+    <div class="row"><span>昼夜</span><div class="seg" id="s_theme"><button data-v="auto">跟随车机</button><button data-v="day">白天</button><button data-v="night">夜晚</button></div></div>
+    <div class="row"><span>座位</span><button class="tog" id="s_swap"></button></div>
+    <div class="row w"><span>一个人玩，按键放哪</span><div class="seg lay" id="layS" role="group" aria-label="按键位置"></div></div>
+    <div class="row w"><span>键盘</span><p>左边按 A 或 ←，右边按 L 或 →，Esc 暂停</p></div>
+    <div class="row w"><span>手柄</span><p id="padInfo"></p></div>
+    <div class="row"><span>全屏</span><button class="tog fs"><span class="t">全屏</span></button></div>
+    <div class="row"><span>游戏进度</span><button class="tog" id="s_clear">清空</button></div>
+  </div>
+  <div class="how">
+    <p><b>怎么操作：</b>左半屏归左边的人，右半屏归右边的人，每人只管自己那半边，点一下或者按住。用电脑可以按键盘，左边 A，右边 L。接上手柄，左侧的键管左边，右侧的键管右边；接两只手柄，一人一只。</p>
+    <p><b>六站六种玩法：</b>跳桩、快跑、爬梯、滑冰、敲鼓、战年兽。六站都能直接选，每站开始前会写清楚谁做什么，两个人都点一下就开始。</p>
+    <p><b>走马灯：</b>各种玩法轮着来，越来越快，三盏灯笼用完为止。</p>
+    <p><b>一个人玩：</b>开场选“一个人玩”，左手管一边，右手管一边，整头狮子都归你。两个按键可以靠左、分两边或靠右，选过就会记住。</p>
+    <p class="fine">请停稳车再玩。画面、配乐均为本作品原创，字体使用开源的马善政毛笔楷书与思源黑体。进度只存在本机，不联网，不收集任何信息。</p>
+  </div>
+</div></div>
+<div id="toast" role="status"></div>
+<div id="rot">横过来玩更过瘾</div>
+<style>
+@font-face{font-family:Brush;src:url(fonts/b.woff2?v=558f7ce7) format('woff2');font-display:swap}
+@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=758b4ce3) format('woff2');font-display:swap}
+</style>
+<script>
+(function(){var v='a22aaa90';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
+if(!window.DecompressionStream||!window.fetch||location.protocol=='file:')return plain();
+fetch('game.dat?v='+v).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){var u=new Uint8Array(b);if(u[0]!=31||u[1]!=139)return new TextDecoder().decode(u);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(t){if(t.length<9e4)throw 0;var s=document.createElement('script');s.textContent=t;add(s)}).catch(plain)})()
+</script>
+<script>setTimeout(function(){var l=document.getElementById('load');if(l&&!document.body.classList.contains('ready'))l.querySelector('p').textContent='网络有点慢，再等等，或刷新页面'},15000)</script>
+<audio id="bgm-menu" loop preload="none"></audio>
+<audio id="bgm-play" loop preload="none"></audio>
+<audio id="bgm-night" loop preload="none"></audio>
+
+</body>
+</html>
