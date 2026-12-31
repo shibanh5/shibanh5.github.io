@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff3dc">
 <link rel="preload" href="fonts/b.woff2?v=558f7ce7" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/u.woff2?v=758b4ce3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/u.woff2?v=1b8845fa" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="game.dat?v=a22aaa90" as="fetch" crossorigin>
 <style>
 :root{--u:1px;--paper:#fff6e4;--paper2:#ffe9c6;--ink:#4b1711;--soft:#8a4a34;--red:#d42c1c;--red2:#9c1a10;--gold:#ffc53a;--teal:#0b8874;--line:#e9c48c;--veil:rgba(90,28,16,.42);color-scheme:light}
@@ -38,6 +38,8 @@ button:focus-visible{outline:calc(6*var(--u)) solid var(--gold);outline-offset:c
 .left{position:absolute;left:max(calc(90*var(--u)),env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:calc(720*var(--u));pointer-events:none}
 .left>*{pointer-events:auto}
 h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-stroke:calc(26*var(--u)) #b3200f;paint-order:stroke fill;letter-spacing:calc(4*var(--u));pointer-events:none;margin-left:calc(-8*var(--u));filter:drop-shadow(0 calc(10*var(--u)) 0 rgba(80,10,6,.35))}
+.park{align-self:center;display:flex;align-items:center;gap:calc(16*var(--u));height:calc(80*var(--u));padding:0 calc(30*var(--u)) 0 calc(12*var(--u));border-radius:calc(38*var(--u));background:#12305c;color:#fff;font-weight:900;font-size:calc(36*var(--u));white-space:nowrap}.park b{display:grid;place-items:center;width:calc(54*var(--u));height:calc(54*var(--u));border-radius:calc(14*var(--u));background:#fff;color:#12305c;font-weight:900;font-size:calc(42*var(--u));line-height:1}
+#load .park{margin-top:28px;height:46px;font-size:21px;gap:10px;padding:0 18px 0 8px;border-radius:23px;color:#fff}#load .park b{width:32px;height:32px;font-size:24px;border-radius:8px}
 .slog{display:inline-block;margin:calc(16*var(--u)) 0 calc(32*var(--u));padding:calc(8*var(--u)) calc(26*var(--u));border-radius:calc(16*var(--u));background:#8f170c;color:#ffe6ae;font-weight:700;font-size:calc(37*var(--u))}
 .modes{display:grid;gap:calc(20*var(--u));width:calc(640*var(--u))}
 .mode{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:calc(112*var(--u));padding:0 calc(38*var(--u));border-radius:calc(28*var(--u));background:var(--paper);box-shadow:0 calc(9*var(--u)) 0 var(--line);font-weight:900;font-size:calc(46*var(--u));white-space:nowrap}
@@ -103,12 +105,13 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
 </style>
 </head>
 <body>
-<div id="load"><i></i><p>灯笼正在路上</p></div>
+<div id="load"><i></i><p>灯笼正在路上</p><div class="park"><b>P</b>仅限 P 档驻车时玩</div></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="cv" aria-label="狮伴 游戏画面"></canvas>
 
 <section id="menu">
   <div class="corner">
+    <div class="park"><b>P</b>仅限 P 档驻车时玩</div>
     <button class="ico fs" aria-label="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="ico openset" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
@@ -174,7 +177,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
     <div class="row"><span>游戏进度</span><button class="tog" id="s_clear">清空</button></div>
   </div>
   <div class="how">
-    <p><b>怎么操作：</b>左半屏归左边的人，右半屏归右边的人，每人只管自己那半边，点一下或者按住。用电脑可以按键盘，左边 A，右边 L。接上手柄，左侧的键管左边，右侧的键管右边；接两只手柄，一人一只。</p>
+    <p><b>怎么操作：</b>左半屏归左边的人，右半屏归右边的人，请在 P 档驻车时玩，行车时不要打开。每人只管自己那半边，点一下或者按住。用电脑可以按键盘，左边 A，右边 L。接上手柄，左侧的键管左边，右侧的键管右边；接两只手柄，一人一只。</p>
     <p><b>六站六种玩法：</b>跳桩、快跑、爬梯、滑冰、敲鼓、战年兽。六站都能直接选，每站开始前会写清楚谁做什么，两个人都点一下就开始。</p>
     <p><b>走马灯：</b>各种玩法轮着来，越来越快，三盏灯笼用完为止。</p>
     <p><b>一个人玩：</b>开场选“一个人玩”，左手管一边，右手管一边，整头狮子都归你。两个按键可以靠左、分两边或靠右，选过就会记住。</p>
@@ -185,7 +188,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
 <div id="rot">横过来玩更过瘾</div>
 <style>
 @font-face{font-family:Brush;src:url(fonts/b.woff2?v=558f7ce7) format('woff2');font-display:swap}
-@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=758b4ce3) format('woff2');font-display:swap}
+@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=1b8845fa) format('woff2');font-display:swap}
 </style>
 <script>
 (function(){var v='a22aaa90';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
