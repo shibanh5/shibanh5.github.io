@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>狮伴</title>
-<meta name="claude:search" content="双人合作的醒狮跳桩小游戏：左边的人舞狮尾，右边的人舞狮头，配合跳过梅花桩，一路点亮灯笼回家。六站六种玩法：跳桩、快跑、爬梯、滑冰、敲鼓、大战年兽，另有双狮争青对战和走马灯连环挑战，为车机横屏大屏设计，剪纸灯箱画风，昼夜两套景色。">
+<meta name="claude:search" content="双人合作的醒狮跳桩小游戏：左边的人舞狮尾，右边的人舞狮头，配合跳过梅花桩，一路点亮灯笼回家。六站六种玩法：跳桩、快跑、爬梯、滑冰、敲鼓、大战年兽，另有双狮争青对战和舞狮巡游连环挑战，为车机横屏大屏设计，剪纸灯箱画风，昼夜两套景色。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff3dc">
-<link rel="preload" href="fonts/b.woff2?v=ddb6fcb2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/u.woff2?v=6ce812f7" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="game.dat?v=d2ce9864" as="fetch" crossorigin>
+<link rel="preload" href="fonts/b.woff2?v=74b43686" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/u.woff2?v=ca324627" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="game.dat?v=ef7d1c96" as="fetch" crossorigin>
 <style>
 :root{--u:1px;--paper:#fff6e4;--paper2:#ffe9c6;--ink:#4b1711;--soft:#8a4a34;--red:#d42c1c;--red2:#9c1a10;--gold:#ffc53a;--teal:#0b8874;--line:#e9c48c;--veil:rgba(90,28,16,.42);color-scheme:light}
 :root.night{--paper:#1c2350;--paper2:#2b3470;--ink:#fff1d6;--soft:#d2bfd0;--red:#e2402c;--red2:#8c1a14;--gold:#ffc53a;--teal:#17a88f;--line:#4b559c;--veil:rgba(6,8,30,.58);color-scheme:dark}
@@ -72,9 +72,11 @@ h1{font:400 calc(290*var(--u))/.95 Brush,KaiTi,serif;color:#fff3d2;-webkit-text-
 .seg button{flex:1;min-height:calc(82*var(--u));border-radius:calc(17*var(--u));font-weight:700;font-size:calc(36*var(--u));white-space:nowrap;padding:0 calc(20*var(--u))}.seg button.sel{background:var(--teal);color:#fff}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:calc(40*var(--u))}.foot p{font-size:calc(34*var(--u));color:var(--soft)}
 .col{display:grid;gap:calc(24*var(--u));min-width:calc(560*var(--u));text-align:center}
-#pRes .card{min-width:calc(900*var(--u));text-align:center}
+#pRes.top{padding-top:calc(186*var(--u));padding-bottom:calc(20*var(--u))}#pRes.top .card{padding-top:calc(34*var(--u));padding-bottom:calc(38*var(--u))}#pRes .card{min-width:calc(900*var(--u));text-align:center}
 #rTop{color:var(--soft);font-weight:700}#rBig{font-weight:900;font-size:calc(120*var(--u));line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}.night #rBig{color:var(--gold)}
 #rSub{font-size:calc(38*var(--u))}#rGoals{list-style:none;padding:0;display:flex;justify-content:center;gap:calc(20*var(--u));margin:calc(26*var(--u)) 0 0}#rGoals li{background:var(--paper2);border-radius:calc(24*var(--u));padding:calc(16*var(--u)) calc(26*var(--u));font-size:calc(32*var(--u));display:grid;justify-items:center;gap:calc(4*var(--u))}#rGoals .star{font-size:calc(66*var(--u))}
+#rGoals:empty{display:none}#rRoute{min-width:calc(1080*var(--u));display:flex;justify-content:space-between;margin:calc(26*var(--u)) calc(30*var(--u)) calc(58*var(--u))}#rRoute[hidden],#rWho[hidden]{display:none}#rRoute i{position:relative;flex:1;height:calc(10*var(--u));background:var(--line);font-style:normal}#rRoute i:first-child{flex:0}#rRoute i.on{background:var(--gold)}#rRoute i:after{content:'';position:absolute;right:calc(-12*var(--u));top:50%;width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;transform:translateY(-50%);background:var(--line)}#rRoute i.on:after{background:var(--red)}#rRoute i.at:after{width:calc(40*var(--u));height:calc(40*var(--u));right:calc(-20*var(--u));box-shadow:0 0 0 calc(7*var(--u)) var(--gold);z-index:1}#rRoute b{position:absolute;right:0;transform:translateX(50%);top:calc(30*var(--u));font-weight:500;font-size:calc(27*var(--u));color:var(--soft);white-space:nowrap}#rRoute .on b{color:inherit;font-weight:700}#rRoute .at b{font-weight:900;font-size:calc(34*var(--u))}
+#rWho{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u)) calc(20*var(--u));margin-top:calc(22*var(--u))}#rWho div{border-radius:calc(24*var(--u));padding:calc(14*var(--u)) calc(24*var(--u));background:var(--paper2);border:calc(6*var(--u)) solid transparent}#rWho .win{border-color:var(--gold)}#rWho b{display:block;font-weight:900;font-size:calc(40*var(--u))}#rWho .s0 b{color:#0b8a75}#rWho .s1 b{color:#d9401f}#rWho span{font-size:calc(31*var(--u))}#rWho p{grid-column:1/-1;background:var(--red);color:#fff6e2;border-radius:calc(24*var(--u));padding:calc(14*var(--u)) calc(26*var(--u));font-weight:900;font-size:calc(42*var(--u))}
 #rNote{display:inline-block;margin-top:calc(22*var(--u));background:var(--gold);color:#4b1711;border-radius:calc(18*var(--u));padding:calc(8*var(--u)) calc(26*var(--u));font-weight:700}
 #rBtn{display:flex;justify-content:center;gap:calc(24*var(--u));margin:calc(36*var(--u)) 0 calc(8*var(--u))}
 #pSet .card{width:calc(1360*var(--u))}
@@ -98,7 +100,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
 #toast{position:fixed;left:50%;top:calc(170*var(--u));transform:translate(-50%,-30%);opacity:0;pointer-events:none;transition:.2s;background:var(--ink);color:var(--paper);border-radius:calc(24*var(--u));padding:calc(18*var(--u)) calc(36*var(--u));font-weight:700;font-size:calc(35*var(--u));z-index:9;max-width:80vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 #finale{display:none;position:fixed;left:50%;bottom:max(calc(60*var(--u)),env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;gap:calc(36*var(--u));white-space:nowrap;z-index:4;pointer-events:none}.finale #finale{display:flex}#finale p{font:400 calc(74*var(--u))/1 Brush,serif;color:#fff3d2;-webkit-text-stroke:calc(12*var(--u)) #7a160c;paint-order:stroke fill}#finale button{pointer-events:auto}
 #plaque{display:none;text-align:center;background:#c4241b;color:#ffe6ae;border-radius:calc(20*var(--u));padding:calc(16*var(--u)) calc(56*var(--u)) calc(20*var(--u));box-shadow:inset 0 0 0 calc(7*var(--u)) #c4241b,inset 0 0 0 calc(11*var(--u)) #ffc53a,0 calc(10*var(--u)) 0 #7a160c}#phA{display:block;font:400 calc(104*var(--u))/1.15 Brush,KaiTi,serif}#phB{font-weight:700;font-size:calc(35*var(--u))}
-.photo #plaque{display:block}.photo #finale p{display:none}.photo #finale{bottom:max(calc(38*var(--u)),env(safe-area-inset-bottom))}.photo #bFin{position:fixed;right:calc(-1*(50vw - 50%) + 44*var(--u));bottom:0}
+.photo #plaque{display:block}.photo #finale p{display:none}.photo #finale{bottom:max(calc(38*var(--u)),env(safe-area-inset-bottom))}.photo #bFin{position:absolute;left:calc(100% + 30*var(--u));bottom:calc(24*var(--u))}
 #rot{display:none;position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:#7d150c;color:#fff1cf;border-radius:14px;padding:8px 18px;font-size:16px;font-weight:700;z-index:8;pointer-events:none;white-space:nowrap}#rot.on{display:block}
 #load{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#b3200f;color:#ffe6ae;display:grid;place-content:center;justify-items:center;gap:34px;font-weight:700;font-size:22px;transition:opacity .4s}.ready #load{opacity:0;pointer-events:none}#load i{width:96px;height:76px;border-radius:50%;background:radial-gradient(#fff3c4,#ffc53a 62%,#f0912a);box-shadow:0 0 70px 18px #ffb52e99;position:relative;transform-origin:50% -60px;animation:sw 1.6s ease-in-out infinite alternate}#load i::before,#load i::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:#7a160c}#load i::before{top:-60px;width:3px;height:56px;box-shadow:0 0 0 0}#load i::after{bottom:-28px;width:3px;height:24px}@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -121,8 +123,8 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
     <div class="modes">
       <button class="mode main" id="bCont" hidden>接着走<small id="bContT"></small></button>
       <button class="mode main" id="bStory">同心闯关<small>一个人、两个人都能玩</small></button>
+      <button class="mode" id="bEnd">舞狮巡游<small id="best"></small></button>
       <button class="mode" id="bVs">双狮争青<small>两头狮子抢着采</small></button>
-      <button class="mode" id="bEnd">走马灯<small id="best">玩法轮着换</small></button>
     </div>
   </div>
   <div class="dress"><div class="dt"><b>狮子换皮肤</b><div id="stars"></div></div><div id="coats"></div></div>
@@ -160,7 +162,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
   <button class="btn" id="bRes">继续</button><button class="btn alt" id="bAgain">重新开始</button><button class="btn alt openset">设置</button><button class="btn alt" id="bHome">回首页</button>
 </div></div>
 
-<div class="panel" id="pRes"><div class="card"><p id="rTop"></p><h2 id="rH"></h2><p id="rBig"></p><p id="rSub"></p><ul id="rGoals"></ul><p id="rNote" hidden></p><div id="rBtn"></div></div></div>
+<div class="panel" id="pRes"><div class="card"><p id="rTop"></p><h2 id="rH"></h2><p id="rBig"></p><p id="rSub"></p><div id="rRoute" hidden></div><div id="rWho" hidden></div><ul id="rGoals"></ul><p id="rNote" hidden></p><div id="rBtn"></div></div></div>
 
 <div class="panel" id="pSet"><div class="card">
   <div class="head"><h2>设置</h2><button class="x" data-close="pSet" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -180,7 +182,7 @@ body.layl #hint{left:calc(50% + 330*var(--u))}body.layr #hint{left:calc(50% - 33
   <div class="how">
     <p><b>怎么操作：</b>左半屏归左边的人，右半屏归右边的人，请在 P 档驻车时玩，行车时不要打开。每人只管自己那半边，点一下或者按住。用电脑可以按键盘，左边 A，右边 L。接上手柄，左侧的键管左边，右侧的键管右边；接两只手柄，一人一只。</p>
     <p><b>六站六种玩法：</b>跳桩、快跑、爬梯、滑冰、敲鼓、战年兽。六站都能直接选，每站开始前会写清楚谁做什么，两个人都点一下就开始。</p>
-    <p><b>走马灯：</b>各种玩法轮着来，越来越快，三盏灯笼用完为止。</p>
+    <p><b>舞狮巡游：</b>从佛山一路走到哈尔滨，六种玩法轮着来，越走越快。每走两段到一座城，按住一边选一个红包。攒满 30 个元宝换一盏灯笼，灯笼用完为止。路上会遇到财神、拦路的年兽和大风，看大字照着做。</p>
     <p><b>一个人玩：</b>开场选“一个人玩”，左手管一边，右手管一边，整头狮子都归你。两个按键可以靠左、分两边或靠右，选过就会记住。</p>
     <p class="fine">请停稳车再玩。画面、配乐均为本作品原创，字体使用开源的马善政毛笔楷书与思源黑体。进度只存在本机，不联网，不收集任何信息。</p>
   </div>
@@ -279,11 +281,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
 <div id="toast" role="status"></div>
 <div id="rot">横过来玩更过瘾</div>
 <style>
-@font-face{font-family:Brush;src:url(fonts/b.woff2?v=ddb6fcb2) format('woff2');font-display:swap}
-@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=6ce812f7) format('woff2');font-display:swap}
+@font-face{font-family:Brush;src:url(fonts/b.woff2?v=74b43686) format('woff2');font-display:swap}
+@font-face{font-family:UI;font-weight:500 900;src:url(fonts/u.woff2?v=ca324627) format('woff2');font-display:swap}
 </style>
 <script>
-(function(){var v='d2ce9864';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
+(function(){var v='ef7d1c96';function add(s){document.body.appendChild(s)}function plain(){var s=document.createElement('script');s.src='game.js?v='+v;add(s)}
 if(!window.DecompressionStream||!window.fetch||location.protocol=='file:')return plain();
 fetch('game.dat?v='+v).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){var u=new Uint8Array(b);if(u[0]!=31||u[1]!=139)return new TextDecoder().decode(u);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(t){if(t.length<9e4)throw 0;var s=document.createElement('script');s.textContent=t;add(s)}).catch(plain)})()
 </script>
